@@ -224,36 +224,51 @@ function LandingPage() {
   </div>
 
   {/* Feature Cards */}
- <div className="grid grid-cols-2 gap-x-4 gap-y-4 relative top-[18px] relative left-[100px]">
 
-    {features.map((feature, index) => (
-      <div
-        key={feature.title}
-        style={{ animationDelay: `${index * 150}ms` }}
-        className="animate-appear group p-7 rounded-2xl
+
+<div className="
+  grid grid-cols-1 sm:grid-cols-2
+  gap-x-4 gap-y-4
+  relative top-[18px]
+  left-0 sm:left-[100px]
+  w-full sm:w-auto
+  px-4 sm:px-0
+">
+
+  {features.map((feature, index) => (
+    <div
+      key={feature.title}
+      style={{ animationDelay: `${index * 150}ms` }}
+      className="
+        animate-appear group p-7 rounded-2xl
         bg-white/[0.04] border border-white/10
         hover:border-cyan-400/50 hover:bg-blue-500/10
-        transition duration-300 hover:-translate-y-2 h-[220px] w-[350px]"
-      >
+        transition duration-300 hover:-translate-y-2
+        h-auto min-h-[220px]
+        w-full sm:w-[350px]
+      "
+    >
 
-        <div className="text-4xl mb-6 group-hover:scale-110 transition">
-          {feature.icon}
-        </div>
-
-        <h3 className="text-xl font-bold mb-3">
-          {feature.title}
-        </h3>
-
-        <p className="text-gray-400 leading-relaxed text-sm">
-          {feature.description}
-        </p>
-
+      <div className="text-4xl mb-6 group-hover:scale-110 transition">
+        {feature.icon}
       </div>
-    ))}
 
-  </div>
+      <h3 className="text-xl font-bold mb-3">
+        {feature.title}
+      </h3>
+
+      <p className="text-gray-400 leading-relaxed text-sm">
+        {feature.description}
+      </p>
+
+    </div>
+  ))}
+
+</div>
 
 </section>
+
+
 
 <div className="h-25"></div>
 
@@ -304,29 +319,32 @@ function LandingPage() {
 
 
       {/* About / CTA */}
-      <section id="about" className="relative z-10 py-24 px-6">
-       <div className="max-w-5xl mx-auto text-center p-12 md:p-20">
+      
+<section id="about" className="relative z-10 py-24 px-6">
+  <div className="max-w-5xl mx-auto text-center p-12 md:p-20">
 
-          <h2 className="text-6xl  font-bold relative left-32 ">
-            Don't wait for downtime.
-            <span className="block text-cyan-400 mt-3">
-              Stay one step ahead.
-            </span>
-          </h2>
+    <h2 className="text-6xl font-bold relative left-32 max-md:left-0 max-md:text-3xl">
+      Don't wait for downtime.
+      <span className="block text-cyan-400 mt-3">
+        Stay one step ahead.
+      </span>
+    </h2>
 
-          <p className="text-gray-300 mt-6 max-w-xl mx-auto relative top-[18px] relative left-[350px]">
-            Start monitoring your APIs with TracePulse and
-            take control of your service reliability.
-          </p>
+    <p className="text-gray-300 mt-6 max-w-xl mx-auto relative top-[18px] left-[350px] max-md:top-0 max-md:left-0 max-md:text-sm">
+      Start monitoring your APIs with TracePulse and
+      take control of your service reliability.
+    </p>
 
-          <Link to="/signup"
-            className="inline-block mt-9 px-8 py-4 rounded-xl
-            bg-blue-600 hover:bg-blue-500 transition font-semibold
-            shadow-xl shadow-blue-600/30 relative top-[28px] relative left-[140px] ">
-            Get Started For Free →
-          </Link>
-        </div>
-      </section>
+    <Link to="/signup"
+      className="inline-block mt-9 px-8 py-4 rounded-xl
+      bg-blue-600 hover:bg-blue-500 transition font-semibold
+      shadow-xl shadow-blue-600/30 relative top-[28px] left-[140px]
+      max-md:top-0 max-md:left-0 max-md:mt-7 max-md:px-6 max-md:py-3">
+      Get Started For Free →
+    </Link>
+
+  </div>
+</section>
 
       <div className="h-25"></div>
 
